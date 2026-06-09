@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Revela ClinicOps — Sales Kit</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #070d1a; color: #e2eaf8; line-height: 1.6; font-size: 15px; }
+  .header { background: linear-gradient(160deg, #0d1f42 0%, #070d1a 100%); padding: 40px 20px 32px; text-align: center; border-bottom: 1px solid rgba(37,99,235,0.2); }
+  .logo-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.3); border-radius: 50px; padding: 8px 18px; margin-bottom: 20px; }
+  .logo-icon { font-size: 20px; }
+  .logo-text { font-size: 14px; font-weight: 700; color: #93c5fd; letter-spacing: 0.02em; }
+  .header h1 { font-size: 28px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 8px; }
+  .header p { font-size: 14px; color: #4a6080; }
+  .confidential-tag { display: inline-block; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-top: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .nav-tabs { display: flex; overflow-x: auto; gap: 0; background: #0d1528; border-bottom: 1px solid rgba(37,99,235,0.15); padding: 0 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; position: sticky; top: 0; z-index: 50; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab { flex-shrink: 0; padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4a6080; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; user-select: none; }
+  .nav-tab.active { color: #93c5fd; border-bottom-color: #2563eb; }
+  .section { padding: 28px 20px; border-bottom: 1px solid rgba(37,99,235,0.08); display: none; }
+  .section.active { display: block; }
+  .section-eyebrow { font-size: 11px; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .section-title { font-size: 22px; font-weight: 800; color: #e2eaf8; margin-bottom: 12px; line-height: 1.25; }
+  .section-body { font-size: 14px; color: #6b82a0; line-height: 1.75; margin-bottom: 14px; }
+  .card { background: rgba(13,21,40,0.8); border: 1px solid rgba(37,99,235,0.15); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .card-title { font-size: 14px; font-weight: 700; color: #93c5fd; margin-bottom: 8px; }
+  .card-body { font-size: 13px; color: #6b82a0; line-height: 1.7; }
+  .highlight { background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.25); border-left: 4px solid #2563eb; border-radius: 0 12px 12px 0; padding: 14px 16px; margin-bottom: 14px; font-size: 14px; color: #93c5fd; line-height: 1.7; font-style: italic; }
+  .highlight.green { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25); border-left-color: #10b981; color: #6ee7b7; }
+  .highlight.amber { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25); border-left-color: #f59e0b; color: #fcd34d; }
+  .highlight.red { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.25); border-left-color: #ef4444; color: #fca5a5; }
+  .bullet-list { list-style: none; margin-bottom: 14px; }
+  .bullet-list li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid rgba(37,99,235,0.06); font-size: 13px; color: #6b82a0; line-height: 1.5; }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-list li::before { content: "→"; color: #2563eb; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .objection { background: rgba(13,21,40,0.9); border: 1px solid rgba(37,99,235,0.15); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  .objection-q { padding: 14px 16px; background: rgba(37,99,235,0.08); font-size: 14px; font-weight: 700; color: #e2eaf8; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  .objection-a { padding: 14px 16px; font-size: 13px; color: #6b82a0; line-height: 1.75; display: none; border-top: 1px solid rgba(37,99,235,0.1); }
+  .objection-a.open { display: block; }
+  .pricing-card { background: rgba(13,21,40,0.8); border: 1px solid rgba(37,99,235,0.15); border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+  .pricing-card.popular { border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.06); }
+  .plan-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .plan-price { font-size: 36px; font-weight: 800; color: #e2eaf8; margin-bottom: 4px; }
+  .plan-price span { font-size: 14px; color: #4a6080; font-weight: 400; }
+  .plan-desc { font-size: 12px; color: #4a6080; margin-bottom: 14px; }
+  .numbers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .number-card { background: rgba(13,21,40,0.8); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 14px; text-align: center; }
+  .number-val { font-size: 28px; font-weight: 800; color: #2563eb; line-height: 1; margin-bottom: 4px; }
+  .number-label { font-size: 11px; color: #4a6080; line-height: 1.4; }
+  .magic-line { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; font-size: 14px; color: #fcd34d; font-weight: 600; font-style: italic; }
+  .cta-btn { display: block; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .cta-btn.outline { background: transparent; border: 1px solid rgba(37,99,235,0.4); color: #93c5fd; }
+  .demo-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(37,99,235,0.08); }
+  .demo-step:last-child { border-bottom: none; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #93c5fd; flex-shrink: 0; }
+  .step-content { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 700; color: #e2eaf8; margin-bottom: 4px; }
+  .step-body { font-size: 13px; color: #6b82a0; line-height: 1.6; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(7,13,26,0.97); backdrop-filter: blur(20px); border-top: 1px solid rgba(37,99,235,0.15); padding: 10px 20px; display: flex; gap: 10px; z-index: 100; }
+  .bottom-cta { flex: 1; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3); color: #93c5fd; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; }
+  .bottom-cta.primary { background: #2563eb; border-color: #2563eb; color: white; }
+  .pb { padding-bottom: 80px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-badge"><span class="logo-icon">⚕️</span><span class="logo-text">Revela ClinicOps</span></div>
+  <h1>Sales & Marketing Kit</h1>
+  <p>Your complete guide to selling Revela</p>
+  <div class="confidential-tag">Confidential — Authorized Partners Only</div>
+</div>
+
+<div class="nav-tabs" id="navTabs">
+  <div class="nav-tab active" data-target="welcome">Welcome</div>
+  <div class="nav-tab" data-target="platform">Platform</div>
+  <div class="nav-tab" data-target="targets">Targets</div>
+  <div class="nav-tab" data-target="pitch">Pitch</div>
+  <div class="nav-tab" data-target="objections">Objections</div>
+  <div class="nav-tab" data-target="pricing">Pricing</div>
+  <div class="nav-tab" data-target="demo">Demo Guide</div>
+  <div class="nav-tab" data-target="quickref">Quick Ref</div>
+</div>
+
+<!-- WELCOME -->
+<div class="section active pb" id="welcome">
+  <div class="section-eyebrow">Section 1</div>
+  <div class="section-title">Welcome to the Team</div>
+  <div class="section-body">You were chosen as a sales partner because of your unique position in the healthcare community. As a pharmacist with deep relationships across the physician network, you have something no marketing budget can buy — trust.</div>
+  <div class="section-body">Doctors already know you. They respect your clinical judgment. When you recommend something, they listen. That is your superpower.</div>
+  <div class="highlight">Your mission: Introduce Revela ClinicOps to independent physicians and clinic owners. Get them to the live demo. Connect interested clinics with our team.</div>
+  <div class="section-eyebrow" style="margin-top:24px;">Your Compensation</div>
+  <div class="card">
+    <div class="card-title">💰 Revenue Share — 10% Monthly</div>
+    <div class="card-body">You earn 10% of monthly recurring revenue for every clinic you bring on — for as long as they stay.</div>
+  </div>
+  <div class="numbers-grid">
+    <div class="number-card"><div class="number-val">$60</div><div class="number-label">per month per clinic at $599 plan</div></div>
+    <div class="number-card"><div class="number-val">$718</div><div class="number-label">per year from ONE clinic</div></div>
+    <div class="number-card"><div class="number-val">$599</div><div class="number-label">per month with 10 clinics</div></div>
+    <div class="number-card"><div class="number-val">$7.2K</div><div class="number-label">per year with 10 clinics</div></div>
+  </div>
+  <div class="highlight green">The more clinics stay — the more you earn. Every month. Automatically. No cap.</div>
+</div>
+
+<!-- PLATFORM -->
+<div class="section pb" id="platform">
+  <div class="section-eyebrow">Section 2</div>
+  <div class="section-title">What is Revela ClinicOps?</div>
+  <div class="section-body">An AI-powered healthcare operations platform that automates the entire back office of a medical clinic using 12 specialized AI agents working simultaneously around the clock.</div>
+  <div class="section-eyebrow" style="margin-top:20px;">The 12 AI Agents</div>
+  <div class="card">
+    <div class="card-title">🏥 Front Office</div>
+    <ul class="bullet-list">
+      <li>AI Receptionist — answers calls 24/7 in 21 languages</li>
+      <li>Patient Intake — digital forms, auto-populates EHR</li>
+      <li>Appointments — scheduling, reminders, waitlists</li>
+      <li>Voice AI — outbound reminders and follow-ups</li>
+      <li>Insurance Verification — real-time eligibility</li>
+      <li>AI Scribe — SOAP notes from voice or text</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">💰 Back Office — 7 Billing Agents</div>
+    <ul class="bullet-list">
+      <li>Denial Management — flags denied claims instantly</li>
+      <li>A/R Follow-Up — works every aging bucket</li>
+      <li>Medical Coding — CPT and ICD-10 review</li>
+      <li>Payment Posting — ERA/EOB reconciled automatically</li>
+      <li>Claims Submission — clean first-pass claims</li>
+      <li>Prior Authorization — tracks every request</li>
+      <li>Collections — recovers patient balances</li>
+    </ul>
+  </div>
+  <div class="section-eyebrow" style="margin-top:20px;">⭐ Hey Revela — Voice Command</div>
+  <div class="highlight amber">Say "Hey Revela, give me my morning briefing" and within 3 seconds get a complete clinic status — appointments, denied claims, insurance failures — hands-free. No reports. Just speak.</div>
+  <div class="section-eyebrow" style="margin-top:20px;">🩺 AI Scribe — For Doctors</div>
+  <div class="section-body">Doctor speaks naturally with patient → Revela generates complete SOAP note automatically. Approved note feeds billing, coding, and prior auth agents instantly.</div>
+  <div class="highlight green">One approved note powers the entire revenue cycle. No manual handoffs.</div>
+  <div class="section-eyebrow" style="margin-top:20px;">🛡️ Human Approval — Always</div>
+  <div class="section-body">Revela NEVER acts automatically. Every claim, payment, and communication requires explicit human approval first. AI does the work. Your team makes every decision.</div>
+</div>
+
+<!-- TARGETS -->
+<div class="section pb" id="targets">
+  <div class="section-eyebrow">Section 3</div>
+  <div class="section-title">Who to Target</div>
+  <div class="highlight">Best prospect: Independent physician affiliated with a large health system like Memorial Hermann. They use Epic but run their own practice — and feel every billing problem personally.</div>
+  <div class="section-eyebrow" style="margin-top:20px;">Best Specialties</div>
+  <ul class="bullet-list">
+    <li>Family Medicine — high volume, billing complexity</li>
+    <li>Internal Medicine — chronic patients, prior auth heavy</li>
+    <li>Urgent Care — fast paced, high claim volume</li>
+    <li>Cardiology — complex coding, high denial rates</li>
+    <li>Orthopedics — prior auth heavy, high dollar claims</li>
+    <li>OB/GYN — insurance verification critical</li>
+    <li>Dermatology — high volume, coding intensive</li>
+  </ul>
+  <div class="section-eyebrow" style="margin-top:20px;">Practice Size Sweet Spot</div>
+  <div class="card">
+    <ul class="bullet-list">
+      <li>✅ BEST: 2-10 providers — real pain, fast decisions</li>
+      <li>✅ GOOD: Solo physician with 2-5 staff</li>
+      <li>⚠️ HARDER: 10+ providers — more decision makers</li>
+      <li>❌ AVOID: Hospital-employed — don't control billing</li>
+    </ul>
+  </div>
+  <div class="section-eyebrow" style="margin-top:20px;">Quick Prospect Check — YES to 3+ = Strong Prospect</div>
+  <ul class="bullet-list">
+    <li>Do they own or manage their own practice?</li>
+    <li>Do they complain about billing or staff workload?</li>
+    <li>Are they on Epic or another major EHR?</li>
+    <li>Do they have 2+ billing or front desk staff?</li>
+    <li>Are they open to technology solutions?</li>
+  </ul>
+</div>
+
+<!-- PITCH -->
+<div class="section pb" id="pitch">
+  <div class="section-eyebrow">Section 4</div>
+  <div class="section-title">How to Pitch</div>
+  <div class="section-body">You are a trusted colleague sharing something valuable — not a salesperson. Never pitch immediately. Lead with curiosity and empathy.</div>
+  <div class="demo-step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="step-title">The Opening Question</div>
+      <div class="step-body">"Hey quick question — do you own this practice or are you employed here?"</div>
+    </div>
+  </div>
+  <div class="demo-step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="step-title">If They Own It</div>
+      <div class="step-body">"I've been working with a healthcare AI company and I'd love to get your honest opinion on something we built. Do you have 30 seconds?"</div>
+    </div>
+  </div>
+  <div class="demo-step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="step-title">The 30-Second Pitch</div>
+      <div class="step-body">"We built Revela ClinicOps. It automates your entire billing back office using AI agents. But what I think you'll find most interesting as a physician is the AI Scribe — you speak naturally with your patient and it generates the complete SOAP note automatically. No more documentation after hours. It's live right now at revelaclinicops.com."</div>
+    </div>
+  </div>
+  <div class="demo-step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <div class="step-title">Stop Talking. Let Them Respond.</div>
+      <div class="step-body">Their questions tell you exactly what they care about most. Answer only what they ask.</div>
+    </div>
+  </div>
+  <div class="demo-step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <div class="step-title">The Close</div>
+      <div class="step-body">"Can I send you the link right now? Takes 5 minutes to see it running." OR "Would you be open to a quick walkthrough this week?"</div>
+    </div>
+  </div>
+  <div class="section-eyebrow" style="margin-top:24px;">The 3 Lines That Always Work</div>
+  <div class="magic-line">"It automates your entire billing back office."</div>
+  <div class="magic-line">"The AI Scribe writes your SOAP notes — no more midnight charting."</div>
+  <div class="magic-line">"Just say Hey Revela and your clinic briefing is ready in 3 seconds."</div>
+</div>
+
+<!-- OBJECTIONS -->
+<div class="section pb" id="objections">
+  <div class="section-eyebrow">Section 5</div>
+  <div class="section-title">Handling Objections</div>
+  <div class="section-body">Tap each objection to see the exact response.</div>
+  <div class="objection"><div class="objection-q">"We already use Epic." <span>▼</span></div><div class="objection-a">"Perfect — Revela connects directly to Epic. We don't replace Epic. We automate everything Epic doesn't do — billing follow-up, denial management, SOAP notes. Epic stores your records. Revela makes sure nothing falls through operationally."</div></div>
+  <div class="objection"><div class="objection-q">"We already have a billing company." <span>▼</span></div><div class="objection-a">"Revela works alongside your billing team — it makes them faster. Instead of spending 6 hours on routine follow-up, they focus on complex appeals. Most clinics keep their billing team and add Revela on top."</div></div>
+  <div class="objection"><div class="objection-q">"It's too expensive." <span>▼</span></div><div class="objection-a">"What is one recovered denial worth? The average clinic recovers $15,000-$20,000 in the first 90 days from denial management alone. At $599/month that is a $12,000 ROI in the first quarter."</div></div>
+  <div class="objection"><div class="objection-q">"I need to think about it." <span>▼</span></div><div class="objection-a">"Completely understand. Can I send you the link to the live demo? It's running right now at revelaclinicops.com — no signup needed. See every agent working on a real demo clinic in 5 minutes."</div></div>
+  <div class="objection"><div class="objection-q">"I'm not the decision maker." <span>▼</span></div><div class="objection-a">"No problem — who handles your billing operations? I'd love to show them a quick demo. Let me send you the link so you can take a look first."</div></div>
+  <div class="objection"><div class="objection-q">"Worried about patient data security." <span>▼</span></div><div class="objection-a">"Revela was built with HIPAA compliance at its core. Every voice transcript is PHI-filtered. Every action is logged in an immutable audit trail. Nothing is ever sent without your team's explicit approval."</div></div>
+  <div class="objection"><div class="objection-q">"Will this replace my staff?" <span>▼</span></div><div class="objection-a">"Absolutely not — this is a core design principle. Revela works FOR your team. Every action requires human approval. Your staff stops doing tedious routine tasks and focuses on complex work that needs human judgment."</div></div>
+  <div class="objection"><div class="objection-q">"Does it work with our EHR?" <span>▼</span></div><div class="objection-a">"Revela connects to Epic, athenahealth, eClinicalWorks, and all major EHR platforms through FHIR R4 integration. No ripping and replacing. Just connect and Revela starts working."</div></div>
+</div>
+
+<!-- PRICING -->
+<div class="section pb" id="pricing">
+  <div class="section-eyebrow">Section 6</div>
+  <div class="section-title">Pricing Plans</div>
+  <div class="section-body">Always lead with value before price. Show the demo first. Then price.</div>
+  <div class="highlight green">All plans: 14-day free trial · No credit card · Cancel anytime</div>
+  <div class="pricing-card" style="margin-top:20px;">
+    <div class="plan-badge" style="background:rgba(59,130,246,0.15);color:#93c5fd;">Starter</div>
+    <div class="plan-price">$299<span>/mo</span></div>
+    <div class="plan-desc">Independent solo practices</div>
+    <ul class="bullet-list">
+      <li>AI Receptionist 24/7</li><li>Digital Patient Intake</li><li>Appointment Management</li><li>Follow-Up Automation</li><li>Analytics Dashboard</li><li>Up to 2 staff users</li>
+    </ul>
+    <div style="font-size:12px;color:#2563eb;font-weight:600;margin-top:8px;">Your share: $30/mo per clinic</div>
+  </div>
+  <div class="pricing-card popular">
+    <div class="plan-badge" style="background:rgba(139,92,246,0.15);color:#c4b5fd;">Professional ⭐ Most Popular</div>
+    <div class="plan-price">$599<span>/mo</span></div>
+    <div class="plan-desc">Growing 2-5 provider practices</div>
+    <ul class="bullet-list">
+      <li>Everything in Starter</li><li>🩺 AI Scribe (SOAP Notes)</li><li>Voice AI + Twilio</li><li>EHR Integrations</li><li>Compliance Center</li><li>Up to 5 staff users</li>
+    </ul>
+    <div style="font-size:12px;color:#a78bfa;font-weight:600;margin-top:8px;">Your share: $60/mo per clinic</div>
+  </div>
+  <div class="pricing-card">
+    <div class="plan-badge" style="background:rgba(6,182,212,0.15);color:#67e8f9;">Enterprise</div>
+    <div class="plan-price">$999<span>/mo</span></div>
+    <div class="plan-desc">Multi-provider clinic networks</div>
+    <ul class="bullet-list">
+      <li>Everything in Professional</li><li>Full Billing Suite (7 Agents)</li><li>Supervisor Agent</li><li>SOC2/HIPAA Center</li><li>Unlimited staff users</li><li>White-label option</li>
+    </ul>
+    <div style="font-size:12px;color:#67e8f9;font-weight:600;margin-top:8px;">Your share: $100/mo per clinic</div>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div class="section pb" id="demo">
+  <div class="section-eyebrow">Section 7</div>
+  <div class="section-title">How to Run a Demo</div>
+  <div class="section-body">Open revelaclinicops.com on your phone. Everything runs live on a demo clinic called Sunrise Family Clinic. Keep it under 20 minutes.</div>
+  <div class="section-eyebrow" style="margin-top:20px;">5 Screens to Show — In Order</div>
+  <div class="demo-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Executive Dashboard</div><div class="step-body">Show live numbers. Say: "This is what your clinic looks like every morning — live data, all in one place."</div></div></div>
+  <div class="demo-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Supervisor Agent</div><div class="step-body">Show All Systems Operational. Say: "Your AI operations director — watching everything, flagging risks."</div></div></div>
+  <div class="demo-step"><div class="step-num" style="background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.3);color:#fca5a5;">3</div><div class="step-content"><div class="step-title" style="color:#fca5a5;">⭐ Voice Command — THE WOW MOMENT</div><div class="step-body">Say "Watch this." Type "Give me my morning briefing." Let them see the response. This is always the moment they lean forward.</div></div></div>
+  <div class="demo-step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Billing & Revenue</div><div class="step-body">Show claims dashboard. Say: "Seven agents working your revenue cycle right now. No manual follow-up."</div></div></div>
+  <div class="demo-step"><div class="step-num">5</div><div class="step-content"><div class="step-title">AI Receptionist</div><div class="step-body">Show chat with 21 languages. Say: "Your front desk — answering every patient, in any language, 24 hours a day."</div></div></div>
+  <div class="highlight amber" style="margin-top:20px;">After demo: "Which part would have the biggest impact on your practice right now?" Whatever they say — that is your close.</div>
+</div>
+
+<!-- QUICK REF -->
+<div class="section pb" id="quickref">
+  <div class="section-eyebrow">Section 8</div>
+  <div class="section-title">Quick Reference</div>
+  <div class="section-body">Keep this screen open when meeting prospects.</div>
+  <div class="section-eyebrow" style="margin-top:16px;">Key Numbers</div>
+  <div class="numbers-grid">
+    <div class="number-card"><div class="number-val">12</div><div class="number-label">AI agents working simultaneously</div></div>
+    <div class="number-card"><div class="number-val">21</div><div class="number-label">languages AI Receptionist speaks</div></div>
+    <div class="number-card"><div class="number-val">3s</div><div class="number-label">to get a full clinic briefing</div></div>
+    <div class="number-card"><div class="number-val">$80K</div><div class="number-label">avg annual revenue lost to billing gaps</div></div>
+    <div class="number-card"><div class="number-val">2-3h</div><div class="number-label">nightly notes eliminated by AI Scribe</div></div>
+    <div class="number-card"><div class="number-val">30m</div><div class="number-label">setup time to connect EHR</div></div>
+  </div>
+  <div class="section-eyebrow" style="margin-top:20px;">3 Magic Lines</div>
+  <div class="magic-line">"It automates your entire billing back office."</div>
+  <div class="magic-line">"The AI Scribe writes your SOAP notes — no more midnight charting."</div>
+  <div class="magic-line">"Just say Hey Revela and your clinic briefing is ready in 3 seconds."</div>
+  <div class="section-eyebrow" style="margin-top:20px;">Important Links</div>
+  <a href="https://revelaclinicops.com" target="_blank" class="cta-btn">🌐 Open Live Demo</a>
+  <a href="https://revelaclinicops.com/pricing" target="_blank" class="cta-btn outline">💰 View Pricing</a>
+  <a href="mailto:support@revelaclinicops.com" class="cta-btn outline">✉️ Email Support</a>
+</div>
+
+<div class="bottom-nav">
+  <a href="https://revelaclinicops.com" target="_blank" class="bottom-cta primary">Open Live Demo</a>
+  <a href="mailto:support@revelaclinicops.com" class="bottom-cta">Contact Team</a>
+</div>
+
+<script>
+(function() {
+  var tabs = document.querySelectorAll('.nav-tab');
+  var sections = document.querySelectorAll('.section');
+  var objQs = document.querySelectorAll('.objection-q');
+
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = this.getAttribute('data-target');
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      sections.forEach(function(s) { s.classList.remove('active'); });
+      this.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo(0, 0);
+      this.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  });
+
+  objQs.forEach(function(q) {
+    q.addEventListener('click', function() {
+      var answer = this.nextElementSibling;
+      answer.classList.toggle('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
